@@ -274,6 +274,12 @@ async function verifyPortal(name, browserType) {
         has: page.getByRole("heading", { name: "HELIOS Project", exact: true }),
       });
       assert.equal(await heliosCard.getAttribute("data-category"), "live");
+      const heliosDot = heliosCard.locator('.card-topline i[aria-hidden="true"]');
+      assert.equal(await heliosDot.count(), 1);
+      assert.equal(
+        await heliosDot.evaluate((element) => getComputedStyle(element).animationName),
+        "live-pulse",
+      );
       assert.equal(await heliosCard.locator("a, button").count(), 1);
       assert.equal(
         await heliosCard.getByRole("link", { name: "Open HELIOS" }).getAttribute("href"),
