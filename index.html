@@ -1,0 +1,391 @@
+<!doctype html>
+<!-- Main project portal for willi-server.com. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="William Riegler's personal links to hosted services and project repositories."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <title>Willi Server Hub</title>
+    <link rel="icon" href="assets/favicon.ico?v=20260911" type="image/x-icon" />
+    <link rel="stylesheet" href="styles.css?v=20261124" />
+    <script src="script.js?v=20260911-3" defer></script>
+    <noscript><style>.page-loader { display: none; }</style></noscript>
+  </head>
+  <body>
+    <div
+      class="page-loader"
+      data-page-loader
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Willi Server"
+    >
+      <div class="loader-lockup" aria-hidden="true">
+        <img
+          class="loader-monogram"
+          src="assets/favicon.ico?v=20260911"
+          alt=""
+        />
+        <span class="loader-name">Willi Server</span>
+      </div>
+      <span class="loader-track" aria-hidden="true"><i></i></span>
+      <span class="loader-copy">Loading projects</span>
+    </div>
+    <a class="skip-link" href="#projects">Skip to projects</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Willi Server home">
+        <span aria-hidden="true">W</span>
+        <strong>Willi Server</strong>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#upcoming">Coming Soon</a>
+        <a href="https://github.com/BananasHelp20">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="intro-copy">
+          <h1 id="intro-title" data-reveal>Projects and services</h1>
+          <p data-reveal>
+            Direct links to my hosted services and current project
+            repositories.
+          </p>
+        </div>
+        <figure
+          class="hero-visual"
+          data-reveal
+          aria-label="Placeholder image for the Willi Server hub"
+        >
+          <img src="assets/hero-placeholder.svg?v=20260910" alt="" />
+          <figcaption>Placeholder image</figcaption>
+        </figure>
+      </section>
+
+      <section
+        class="project-section"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
+        <div class="section-heading" data-reveal>
+          <div>
+            <h2 id="projects-title">My Current Projects</h2>
+          </div>
+          <label class="project-filter">
+            <span>Filter by status</span>
+            <select data-project-filter>
+              <option value="all">All projects</option>
+              <option value="live">Live now</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="project-grid" data-project-grid>
+          <article
+            class="project-card"
+            data-category="live"
+            data-reveal
+          >
+            <div class="card-topline">
+              <span>Live</span><i aria-hidden="true"></i>
+            </div>
+            <h3>Willi Plant Systems</h3>
+            <p>Control panel for your plant watering system.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                Hosted application for managing plants, sensors, pumps, and
+                watering schedules connected to Raspberry Pis.
+              </p>
+            </details>
+            <div class="card-actions">
+              <a class="card-primary" href="https://plants.willi-server.com"
+                >Open Plant Systems</a
+              >
+              <a
+                href="https://github.com/BananasHelp20/Eigene-Projekte/tree/master/Pflanzenbew%C3%A4sserungssystem/Plant-codex"
+                >Source</a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="live" data-reveal>
+            <div class="card-topline">
+              <span>Live</span><i aria-hidden="true"></i>
+            </div>
+            <h3>My Website Archive</h3>
+            <p>
+              Old websites I made for other projects, visually displayed on a
+              timeline.
+            </p>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                Contains preserved versions of older web projects in one
+                separate archive.
+              </p>
+            </details>
+            <div class="card-actions">
+              <a class="card-primary" href="https://archive.willi-server.com"
+                >Open Website Archive</a
+              >
+              <a
+                href="https://github.com/BananasHelp20/Eigene-Projekte/tree/master/Server/webArchive"
+                >Source</a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="live" data-reveal>
+            <div class="card-topline">
+              <span>Live</span><i aria-hidden="true"></i>
+            </div>
+            <h3>Forgermod</h3>
+            <p>Minecraft mod that adds new metals, ores, and weapons.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                Adds several materials and weapon systems, with more weapons
+                and structures planned. Supports Forge and NeoForge for
+                Minecraft 1.21 through 1.21.2.
+              </p>
+            </details>
+            <div
+              class="download-counter"
+              data-download-counter
+              data-curseforge-url="https://img.shields.io/curseforge/dt/1398319.json"
+              data-modrinth-url="https://api.modrinth.com/v2/project/forgermod"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <span class="download-counter-label">Total Downloads (CurseForge + Modrinth)</span>
+              <strong data-download-total>—</strong>
+            </div>
+            <div class="card-actions">
+              <a class="card-primary" href="https://modrinth.com/mod/forgermod"
+                >Modrinth</a
+              >
+              <a
+                class="card-primary"
+                href="https://www.curseforge.com/minecraft/mc-mods/forgerium"
+                >CurseForge</a
+              >
+              <a href="https://github.com/BananasHelp20/ForgermodNeoForge"
+                >Source</a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="live" data-reveal>
+            <div class="card-topline">
+              <span>Live</span><i aria-hidden="true"></i>
+            </div>
+            <h3>Recipes You Need</h3>
+            <p>Minecraft mod that adds practical crafting and conversion recipes.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                Adds recipes for useful items and conversions not available in
+                vanilla Minecraft. Supports NeoForge for Minecraft 1.21.1.
+              </p>
+            </details>
+            <div
+              class="download-counter"
+              data-download-counter
+              data-curseforge-url="https://img.shields.io/curseforge/dt/1501826.json"
+              data-modrinth-url="https://api.modrinth.com/v2/project/recipes-you-need"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <span class="download-counter-label">Total Downloads (CurseForge + Modrinth)</span>
+              <strong data-download-total>—</strong>
+            </div>
+            <div class="card-actions">
+              <a
+                class="card-primary"
+                href="https://modrinth.com/mod/recipes-you-need"
+                >Modrinth</a
+              >
+              <a
+                class="card-primary"
+                href="https://www.curseforge.com/minecraft/mc-mods/recipes-you-need"
+                >CurseForge</a
+              >
+              <a href="https://github.com/BananasHelp20/RecipesYouNeededMod"
+                >Source</a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="live" data-reveal>
+            <div class="card-topline">
+              <span>Live</span><i aria-hidden="true"></i>
+            </div>
+            <h3>My Nextcloud Service</h3>
+            <p>Private file storage with optional public sharing.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                My self-hosted Nextcloud for storing files privately and sharing
+                selected files or folders through public links. Browse and
+                download from the public folder without an account.
+              </p>
+            </details>
+            <div class="card-actions">
+              <a class="card-primary" href="https://nextcloud.willi-server.com"
+                >Open Nextcloud</a
+              >
+              <a class="card-primary" href="https://nextcloud.willi-server.com/s/k6Ym7fGM7kKFQSn"
+                >Public folder</a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="live" data-reveal>
+            <div class="card-topline">
+              <span>Live</span><i aria-hidden="true"></i>
+            </div>
+            <h3>My Jellyfin Service</h3>
+            <p>Self-hosted streaming for my personal media library.</p>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                I use Jellyfin to organize and stream movies, series, and music
+                from my server. Sign in with a Jellyfin account to access the library.
+              </p>
+            </details>
+            <div class="card-actions">
+              <a class="card-primary" href="https://jellyfin.willi-server.com/"
+                >Open Jellyfin</a
+              >
+            </div>
+          </article>
+
+          <article class="project-card" data-category="live" data-reveal>
+            <div class="card-topline"><span>Live</span></div>
+            <h3>HELIOS Project</h3>
+            <p>
+              A Camera for our Teacher (Prof. Lehner) so he can work from home and
+              still be able to navigate through the class.
+            </p>
+            <details>
+              <summary>Project details</summary>
+              <p>
+                The HELIOS dashboard lets Prof. Lehner steer the camera remotely
+                to look around the classroom.
+              </p>
+            </details>
+            <div class="card-actions">
+              <a class="card-primary" href="https://helios.willi-server.com/"
+                >Open HELIOS</a
+              >
+            </div>
+          </article>
+        </div>
+        <p class="empty-filter" data-empty-filter hidden>
+          No projects match this filter yet.
+        </p>
+      </section>
+
+      <section
+        class="upcoming-section"
+        id="upcoming"
+        aria-labelledby="upcoming-title"
+      >
+        <h2 id="upcoming-title" data-reveal>
+          Upcoming Projects and Updates
+        </h2>
+        <div class="update-grid">
+          <article class="update-card" data-reveal>
+            <p class="update-identifier">Minecraft Mod Update</p>
+            <h3>Forgermod v0.2.0</h3>
+            <p>Planned update adding battleaxes and the weapon assembler.</p>
+            <div class="card-actions">
+              <a class="card-primary" href="https://modrinth.com/mod/forgermod"
+                >Modrinth</a
+              >
+              <a
+                class="card-primary"
+                href="https://www.curseforge.com/minecraft/mc-mods/forgerium"
+                >CurseForge</a
+              >
+              <a href="https://github.com/BananasHelp20/ForgermodNeoForge"
+                >Source</a
+              >
+            </div>
+          </article>
+          <article class="update-card" data-reveal>
+            <p class="update-identifier">Minecraft Mod Update</p>
+            <h3>Recipes You Need v1.2.0</h3>
+            <p>Upcoming update for Recipes You Need.</p>
+            <div class="card-actions">
+              <a
+                class="card-primary"
+                href="https://modrinth.com/mod/recipes-you-need"
+                >Modrinth</a
+              >
+              <a
+                class="card-primary"
+                href="https://www.curseforge.com/minecraft/mc-mods/recipes-you-need"
+                >CurseForge</a
+              >
+              <a href="https://github.com/BananasHelp20/RecipesYouNeededMod"
+                >Source</a
+              >
+            </div>
+          </article>
+          <article class="update-card" data-reveal>
+            <p class="update-identifier">Game</p>
+            <h3>Lush System Simulator</h3>
+            <p>
+              A gamified companion to the plant watering system, similar to
+              Upload Labs.
+            </p>
+            <div class="card-actions">
+              <a
+                class="card-primary"
+                href="https://github.com/BananasHelp20/Eigene-Projekte/tree/master/plant-game"
+                >View source</a
+              >
+            </div>
+          </article>
+          <article class="update-card" data-reveal>
+            <p class="update-identifier">Workout Planner</p>
+            <h3>MuscleOn Planner</h3>
+            <p>
+              A version of the archived MuscleOn focused on planning workouts,
+              without requiring hardware.
+            </p>
+          </article>
+          <article class="update-card" data-reveal>
+            <p class="update-identifier">Messaging</p>
+            <h3>Matrix Container</h3>
+            <p>A planned self-hosted Matrix server for messaging.</p>
+          </article>
+          <article class="update-card" data-reveal>
+            <p class="update-identifier">Off-site Backups</p>
+            <h3>Backup container</h3>
+            <p>
+              willi-server.com will store backups from ebenhofer.dev, and
+              ebenhofer.dev will store backups from willi-server.com.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span data-current-year></span> William Riegler</p>
+      <div class="footer-links">
+        <a href="legal.html">Legal notice &amp; privacy</a>
+        <a href="mailto:legal@willi-server.com">Legal contact</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original placeholder artwork for the willi-server.com project portal. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title description">
+  <title id="title">Abstract server and project network placeholder</title>
+  <desc id="description">A dark abstract composition of server panels connected to glowing project nodes.</desc>
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101b2a" />
+      <stop offset="0.55" stop-color="#0b111b" />
+      <stop offset="1" stop-color="#112718" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#41ce16" stop-opacity=".42" />
+      <stop offset="1" stop-color="#41ce16" stop-opacity="0" />
+    </radialGradient>
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" fill="none" stroke="#76bdb4" stroke-opacity=".08" />
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#backdrop)" />
+  <rect width="800" height="1000" fill="url(#grid)" />
+  <circle cx="620" cy="210" r="260" fill="url(#glow)" filter="url(#soft-glow)" />
+  <circle cx="156" cy="782" r="230" fill="url(#glow)" opacity=".46" filter="url(#soft-glow)" />
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M174 239H330V360H470V226H624" stroke="#0eb9a5" stroke-opacity=".44" stroke-width="5" />
+    <path d="M199 739H320V624H465V760H635" stroke="#41ce16" stroke-opacity=".48" stroke-width="5" />
+    <path d="M400 392V282M400 608V714" stroke="#aeb8c6" stroke-opacity=".32" stroke-width="4" />
+  </g>
+
+  <g fill="#131e2a" stroke="#34465a" stroke-width="3">
+    <rect x="222" y="350" width="356" height="300" rx="38" />
+    <rect x="258" y="392" width="284" height="62" rx="15" />
+    <rect x="258" y="469" width="284" height="62" rx="15" />
+    <rect x="258" y="546" width="284" height="62" rx="15" />
+  </g>
+
+  <g fill="#41ce16">
+    <circle cx="292" cy="423" r="8" />
+    <circle cx="292" cy="500" r="8" />
+    <circle cx="292" cy="577" r="8" />
+  </g>
+  <g stroke="#0eb9a5" stroke-width="5" stroke-linecap="round">
+    <path d="M333 423H490" />
+    <path d="M333 500H452" />
+    <path d="M333 577H506" />
+  </g>
+
+  <g fill="#101a25" stroke-width="4">
+    <circle cx="154" cy="239" r="38" stroke="#0eb9a5" />
+    <circle cx="646" cy="226" r="46" stroke="#41ce16" />
+    <circle cx="177" cy="739" r="46" stroke="#41ce16" />
+    <circle cx="658" cy="760" r="38" stroke="#0eb9a5" />
+  </g>
+  <g fill="#f4f7fb">
+    <circle cx="154" cy="239" r="9" />
+    <circle cx="646" cy="226" r="10" />
+    <circle cx="177" cy="739" r="10" />
+    <circle cx="658" cy="760" r="9" />
+  </g>
+</svg>

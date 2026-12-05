@@ -1,0 +1,11 @@
+{
+  "name": "willi-server-project-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test/portal.browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
