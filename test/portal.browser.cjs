@@ -423,7 +423,7 @@ async function verifyPortal(name, browserType) {
         await page
           .locator(".project-card, .update-card")
           .evaluateAll((elements) => elements.map((element) => element.tabIndex)),
-        [...Array(10).fill(0), -1, -1, -1],
+        [...Array(10).fill(0), -1],
       );
       await firstCard.evaluate((card) => {
         window.__cardPrimaryOpened = false;
