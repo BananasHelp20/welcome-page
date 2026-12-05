@@ -340,13 +340,13 @@ async function verifyPortal(name, browserType) {
       assert.equal(await page.getByRole("heading", { name: "Web Archive" }).count(), 0);
       assert.equal(
         await page.getByText(
-          "Old websites I made for other projects, visually displayed on a timeline.",
+          "The alternatively called 'Chronos Project' is a website that shows my progress in designing and making websites since i started doing so in the second grade of HTL-Perg",
           { exact: true },
         ).count(),
         1,
       );
       assert.equal(
-        await page.getByText("Control panel for your plant watering system.", {
+        await page.getByText("Also called the 'Terra-Antheia Project'", {
           exact: true,
         }).count(),
         1,
