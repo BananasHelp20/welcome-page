@@ -142,7 +142,7 @@ async function verifyPortal(name, browserType) {
       );
       assert.equal(await page.getByRole("heading", { name: "Forgermod v0.2.0" }).count(), 1);
       assert.equal(
-        await page.getByRole("heading", { name: "Recipes You Need v1.2.0" }).count(),
+        await page.getByRole("heading", { name: "Recipes You Need v1.3.0" }).count(),
         1,
       );
       assert.equal(
