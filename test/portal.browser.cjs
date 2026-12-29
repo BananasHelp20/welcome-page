@@ -15,6 +15,8 @@ const downloadResponses = new Map([
     { schemaVersion: 1, value: 116 },
   ],
   ["https://api.modrinth.com/v2/project/recipes-you-need", { downloads: 123 }],
+  ["https://img.shields.io/curseforge/dt/1914659.json", { schemaVersion: 1, value: 6 }],
+  ["https://api.modrinth.com/v2/project/create-enchantment-industry-extended", { downloads: 8 }],
 ]);
 
 /** Replaces public statistic requests with deterministic JSON or one requested failure. */
@@ -237,7 +239,7 @@ async function verifyPortal(name, browserType) {
       );
       assert.equal(await page.locator(".primary-action").count(), 0);
 
-      assert.equal(await page.locator(".project-card").count(), 7);
+      assert.equal(await page.locator(".project-card").count(), 8);
       assert.equal(await page.locator(".project-card.featured").count(), 0);
       assert.equal(
         await page
@@ -257,6 +259,7 @@ async function verifyPortal(name, browserType) {
         "Live",
         "Live",
         "Live",
+        "Live",
       ]);
       assert.deepEqual(
         await page.locator(".project-card h3").allTextContents(),
@@ -265,6 +268,7 @@ async function verifyPortal(name, browserType) {
           "My Website Archive",
           "Forgermod",
           "Recipes You Need",
+          "Create: Enchantment Industry Extended",
           "My Nextcloud Service",
           "My Jellyfin Service",
           "HELIOS Project",
@@ -301,30 +305,31 @@ async function verifyPortal(name, browserType) {
         1,
       );
       const downloadCounters = page.locator("[data-download-counter]");
-      assert.equal(await downloadCounters.count(), 2);
+      assert.equal(await downloadCounters.count(), 3);
       assert.deepEqual(
         await downloadCounters.locator("[data-download-total]").allTextContents(),
-        ["1 681", "239"],
+        ["1 681", "239", "14"],
       );
       assert.deepEqual(
         await downloadCounters.locator(".download-counter-label").allTextContents(),
         [
           "Total Downloads (CurseForge + Modrinth)",
           "Total Downloads (CurseForge + Modrinth)",
+          "Total Downloads (CurseForge + Modrinth)",
         ],
       );
       assert.deepEqual(await downloadCounters.evaluateAll((elements) =>
         elements.map((element) => element.dataset.state)
-      ), ["ready", "ready"]);
+      ), ["ready", "ready", "ready"]);
       assert.equal(await downloadCounters.locator("[data-download-note]").count(), 0);
       assert.deepEqual(await downloadCounters.evaluateAll((elements) =>
         elements.map((element) => element.title)
-      ), ["Refreshed every minute", "Refreshed every minute"]);
+      ), ["Refreshed every minute", "Refreshed every minute", "Refreshed every minute"]);
       assert.deepEqual(
         await downloadCounters.evaluateAll((elements) =>
           elements.map((element) => element.getAttribute("role"))
         ),
-        ["status", "status"],
+        ["status", "status", "status"],
       );
       assert.equal(await page.getByRole("heading", { name: "My Nextcloud Service" }).count(), 1);
       assert.equal(
@@ -423,7 +428,7 @@ async function verifyPortal(name, browserType) {
         await page
           .locator(".project-card, .update-card")
           .evaluateAll((elements) => elements.map((element) => element.tabIndex)),
-        [...Array(10).fill(0), -1],
+        [...Array(11).fill(0), -1],
       );
       await firstCard.evaluate((card) => {
         window.__cardPrimaryOpened = false;
@@ -532,11 +537,11 @@ async function verifyPortal(name, browserType) {
       );
 
       await page.locator("[data-project-filter]").selectOption("live");
-      assert.equal(await page.locator(".project-card:visible").count(), 7);
+      assert.equal(await page.locator(".project-card:visible").count(), 8);
       assert.equal(await page.locator('[data-project-filter] option[value="development"]').count(), 0);
       assert.equal(await heliosCard.isVisible(), true);
       await page.locator("[data-project-filter]").selectOption("all");
-      assert.equal(await page.locator(".project-card:visible").count(), 7);
+      assert.equal(await page.locator(".project-card:visible").count(), 8);
 
       await jellyfinDetails.locator("summary").press("Enter");
       assert.equal(await jellyfinDetails.getAttribute("open"), "");

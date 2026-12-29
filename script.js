@@ -13,8 +13,8 @@ function formatDownloadTotal(total) {
   return String(total).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-/** Reads one public JSON response without cookies and fails clearly on invalid HTTP responses. */
-async function requestDownloadData(url, signal) {
+/** Reads public download data, allowing projects configured as optional to be absent. */
+async function requestDownloadData(url, signal, allowMissing = false) {
   const response = await fetch(url, {
     cache: "no-store",
     credentials: "omit",
@@ -22,6 +22,7 @@ async function requestDownloadData(url, signal) {
     referrerPolicy: "no-referrer",
     signal,
   });
+  if (allowMissing && response.status === 404) return null;
   if (!response.ok) throw new Error(`Download source returned ${response.status}.`);
   return response.json();
 }
@@ -40,6 +41,7 @@ async function refreshDownloadCounter(counter) {
   const total = counter.querySelector("[data-download-total]");
   const curseForgeUrl = counter.dataset.curseforgeUrl;
   const modrinthUrl = counter.dataset.modrinthUrl;
+  const modrinthOptional = counter.hasAttribute("data-modrinth-optional");
   if (!total || !curseForgeUrl || !modrinthUrl) return;
 
   if (!counter.dataset.state) {
@@ -52,10 +54,16 @@ async function refreshDownloadCounter(counter) {
   try {
     const [curseForgeData, modrinthData] = await Promise.all([
       requestDownloadData(curseForgeUrl, controller.signal),
-      requestDownloadData(modrinthUrl, controller.signal),
+      requestDownloadData(modrinthUrl, controller.signal, modrinthOptional),
     ]);
     const curseForgeDownloads = readDownloadCount(curseForgeData, "value");
-    const modrinthDownloads = readDownloadCount(modrinthData, "downloads");
+    const modrinthMissing = modrinthOptional && modrinthData === null;
+    const modrinthDownloads = modrinthMissing ? 0 : readDownloadCount(modrinthData, "downloads");
+    if (modrinthOptional) {
+      counter.querySelector(".download-counter-label").textContent = modrinthMissing
+        ? "Downloads (CurseForge)"
+        : "Total Downloads (CurseForge + Modrinth)";
+    }
     total.textContent = formatDownloadTotal(
       curseForgeDownloads + modrinthDownloads,
     );
