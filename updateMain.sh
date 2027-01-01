@@ -90,8 +90,8 @@ stage_site() {
     [[ -s "${STAGE_DIR}/${name}" ]] || { printf 'Missing static file: %s\n' "${name}" >&2; return 1; }
   done
   grep -Fq 'href="legal.html"' "${STAGE_DIR}/index.html"
-  grep -Fq 'https://plants.willi-server.com' "${STAGE_DIR}/index.html"
-  grep -Fq 'https://archive.willi-server.com' "${STAGE_DIR}/index.html"
+  grep -Fq 'id="projects"' "${STAGE_DIR}/index.html"
+  grep -Fq 'id="upcoming"' "${STAGE_DIR}/index.html"
   if command -v node >/dev/null; then node --check "${STAGE_DIR}/script.js"; fi
 }
 
